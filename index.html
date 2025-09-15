@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+
+        // PART 1 
+        function welcomeMessage() {
+            console.log("Welcome to shopping Cart!");
+        }
+
+        function showCartCount() {
+            let apples = 3;
+            let bananas = 5;
+            let result = apples + bananas;
+            console.log(result);
+        }
+
+        welcomeMessage();
+        showCartCount();
+
+        // PART 2 
+        function addItem(item = 'Unknown item', quantity = 1) {
+            console.log(`Added ${quantity} ${item}(s) to the cart.`);
+        }
+
+        addItem('mango', 3);
+        addItem('orange', 5);
+        addItem('watermelon', 8);
+        addItem();
+
+        // PART 3 
+        function calculateDiscount(price) {
+            return price - (price * 0.20);
+        }
+
+        let discounted = calculateDiscount(100);
+        console.log(discounted);
+
+        function isFreeShipping(total) {
+            if (total > 50) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+        console.log(isFreeShipping(60));
+        console.log(isFreeShipping(30));
+
+        // PART 4 
+        function multiplyPrice(price, qty) {
+            return price * qty;
+        }
+
+        function checkout(price, qty) {
+            let stotal = multiplyPrice(price, qty);
+            let tax = stotal * 0.08;
+            return stotal + tax;
+        }
+
+        console.log("Checkout total: ", checkout(20, 3));
+
+        // PART 5 
+        let storeName = "FreshMart";
+
+        function printStore() {
+            console.log("Store:", storeName);
+            let section = "Produce";
+            console.log("Section:", section);
+        }
+
+       
+        printStore();
+
+        //ang local scope di ma-access outside sa function.
+
+        // PART 6 
+        console.log('Cart before declaration:', cart);
+
+        var cart = "Empty Cart";
+
+        console.log("Cart after declaration:", cart);
+
+    </script>
+
+</body>
+</html>
